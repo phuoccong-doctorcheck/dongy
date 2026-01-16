@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Traditional Medicine Color Palette */
+    --background: 40 33% 97%;
+    --foreground: 25 25% 15%;
+
+    --card: 40 30% 98%;
+    --card-foreground: 25 25% 15%;
+
+    --popover: 40 30% 98%;
+    --popover-foreground: 25 25% 15%;
+
+    /* Deep Forest Green - Primary */
+    --primary: 150 35% 25%;
+    --primary-foreground: 40 30% 98%;
+
+    /* Warm Gold - Secondary */
+    --secondary: 38 70% 50%;
+    --secondary-foreground: 25 25% 15%;
+
+    /* Cream - Muted */
+    --muted: 40 25% 92%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Earthy Brown - Accent */
+    --accent: 25 45% 35%;
+    --accent-foreground: 40 30% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 150 35% 25%;
+
+    --radius: 0.5rem;
+
+    /* Custom Colors */
+    --herb-green: 145 40% 35%;
+    --herb-green-light: 145 35% 92%;
+    --gold: 38 75% 55%;
+    --gold-light: 38 60% 90%;
+    --earth-brown: 25 40% 30%;
+    --cream: 40 35% 95%;
+    --cream-dark: 40 25% 88%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(150 35% 25% / 0.95), hsl(145 40% 35% / 0.85));
+    --gradient-gold: linear-gradient(135deg, hsl(38 75% 55%), hsl(38 60% 45%));
+    --gradient-card: linear-gradient(180deg, hsl(40 30% 98%), hsl(40 25% 95%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -5px hsl(25 25% 15% / 0.1);
+    --shadow-medium: 0 8px 30px -10px hsl(25 25% 15% / 0.15);
+    --shadow-gold: 0 4px 20px -5px hsl(38 75% 55% / 0.3);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 25 25% 10%;
+    --foreground: 40 30% 95%;
+    --card: 25 20% 15%;
+    --card-foreground: 40 30% 95%;
+    --popover: 25 20% 15%;
+    --popover-foreground: 40 30% 95%;
+    --primary: 150 35% 40%;
+    --primary-foreground: 25 25% 10%;
+    --secondary: 38 70% 50%;
+    --secondary-foreground: 25 25% 10%;
+    --muted: 25 20% 20%;
+    --muted-foreground: 40 20% 65%;
+    --accent: 38 50% 45%;
+    --accent-foreground: 25 25% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 25 15% 25%;
+    --input: 25 15% 25%;
+    --ring: 150 35% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .gold-gradient {
+    background: var(--gradient-gold);
+  }
+
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .herb-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5c-5 10-15 15-25 15 10 0 20 5 25 15 5-10 15-15 25-15-10 0-20-5-25-15z' fill='%23d4a574' fill-opacity='0.05'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to { 
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
